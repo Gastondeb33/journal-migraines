@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Journal migraines</title>
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Migraines">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:#ffffff;--ink:#17181c;--mute:#5d6068;--line:#e6e4e0;--card:#f6f5f2;--hot:#e2452c;--field:#1f2a44;--fieldInk:#f4f2ee;--soft:#fde7e1}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--ink:#f2f1ef;--mute:#a3a6ad;--line:#2a2c31;--card:#1b1c20;--hot:#ff6a4f;--field:#1a2236;--soft:#3a201b}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:22px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.wrap{max-width:720px;margin:0 auto}
+header{background:var(--field);color:var(--fieldInk);padding-top:calc(env(safe-area-inset-top) + 18px)!important}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:34px}
+h2{font-size:22px;margin-bottom:14px}
+h3{font-size:17px;margin:6px 0 2px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gear{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font:500 14px Inter,sans-serif}
+.sub{color:#c9cdd8;margin:8px 0 18px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.stat b{display:block;font:800 32px/1 Manrope,sans-serif}
+.stat span{font-size:13px;color:#c9cdd8}
+.stat.warn b{color:#ff8a72}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:64px;margin-top:18px}
+.day{background:rgba(255,255,255,.14);border-radius:4px;height:6%}
+.day.on{background:#ff6a4f}
+.dlab{display:flex;justify-content:space-between;font-size:13px;color:#c9cdd8;margin-top:6px}
+.big{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:18px}
+.big button{border:0;border-radius:16px;min-height:58px;font:800 18px Manrope,sans-serif;cursor:pointer}
+#go{background:#ff5a3c;color:#fff}
+#ok{background:rgba(255,255,255,.12);color:#fff;font-size:15px}
+.status{font-size:13px;color:#c9cdd8;margin-top:10px;min-height:18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+form{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0}
+legend,.l{font-weight:600;font-size:15px;margin-bottom:8px;display:block;padding:0}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scale button{width:44px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:46px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif}
+.seg button[aria-pressed=true]{background:var(--hot);color:#fff}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{min-height:72px;resize:vertical}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;flex:none}
+.step output{flex:1;text-align:center;font:800 22px Manrope,sans-serif}
+.sec{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:18px}
+.actions{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.actions button{flex:1;min-height:52px;border-radius:14px;border:0;font:700 17px Inter,sans-serif}
+#save{background:var(--hot);color:#fff}
+#cancel{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.msg{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:48px 1fr;gap:12px;border:0;text-align:left;color:var(--ink);font:inherit;width:100%}
+.item .n{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:800 20px Manrope,sans-serif;color:#fff}
+.item .t{font-weight:600;display:block}
+.item .d{color:var(--mute);font-size:14px;display:block}
+.empty{text-align:center;padding:28px 10px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font:800 19px Manrope,sans-serif;margin-bottom:6px}
+.tbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif}
+#del{color:var(--hot)}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="hrow"><h1>Journal migraines</h1><button class="gear" id="openSet" type="button">Réglages</button></div>
+  <p class="sub" id="sub">Note chaque crise, et aussi les journées sans mal : c'est le contraste qui révèle les déclencheurs.</p>
+  <div class="stats">
+    <div class="stat"><b id="s1">0</b><span>jours avec mal sur 30 j</span></div>
+    <div class="stat" id="medStat"><b id="s2">0</b><span>jours avec médicament sur 30 j</span></div>
+    <div class="stat"><b id="s3">0</b><span>crises au réveil sur 30 j</span></div>
+  </div>
+  <div class="days" id="days" aria-label="Intensité maximale des 14 derniers jours"></div>
+  <div class="dlab"><span>il y a 14 j</span><span>aujourd'hui</span></div>
+  <div class="big"><button id="go" type="button">J'ai mal</button><button id="ok" type="button">Journée sans mal</button></div>
+  <div class="status" id="status"></div>
+</div></header>
+
+<section class="band" id="setBand" hidden><div class="wrap">
+  <h2>Réglages</h2>
+  <form id="setForm">
+    <div><label class="l" for="url">Adresse de l'application Web Apps Script</label><input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
+    <div><label class="l" for="token">Code secret</label><input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="msg" id="setMsg" hidden></div>
+    <div class="actions"><button type="button" id="setCancel">Fermer</button><button type="submit" id="setSave" style="background:var(--hot);color:#fff">Enregistrer et tester</button></div>
+  </form>
+</div></section>
+
+<section class="band" id="formBand" hidden><div class="wrap">
+  <form id="f">
+    <div class="seg" id="typeSeg"><button type="button" data-t="Crise">Crise</button><button type="button" data-t="Journée sans mal">Journée sans mal</button></div>
+    <div class="row2">
+      <div><label class="l" for="when" id="whenL">Début</label><input id="when" type="datetime-local"></div>
+      <div><label class="l" for="place">Lieu</label><input id="place" type="text" placeholder="Ville"></div>
+    </div>
+
+    <div id="crisis" class="sec" style="border:0;padding:0">
+      <fieldset><legend>Intensité</legend><div class="chips scale" data-k="pain"></div></fieldset>
+      <fieldset><legend>Moment</legend><div class="chips" data-k="moment"></div></fieldset>
+      <fieldset><legend>Durée <span class="hint">(modifiable plus tard)</span></legend><div class="chips" data-k="duration"></div></fieldset>
+      <fieldset><legend>Où</legend><div class="chips" data-k="loc" data-multi></div></fieldset>
+      <fieldset><legend>Côté</legend><div class="chips" data-k="side"></div></fieldset>
+      <fieldset><legend>Type de douleur</legend><div class="chips" data-k="kind"></div></fieldset>
+      <fieldset><legend>Signes associés</legend><div class="chips" data-k="signs" data-multi></div></fieldset>
+      <fieldset><legend>Signes avant-coureurs <span class="hint">(dans les heures d'avant)</span></legend><div class="chips" data-k="prodrome" data-multi></div></fieldset>
+      <fieldset><legend>Impact</legend><div class="chips" data-k="impact"></div></fieldset>
+      <fieldset><legend>Médicament</legend><div class="chips" data-k="med"></div></fieldset>
+      <div class="row2" id="medMore">
+        <div><label class="l" for="medDelay">Pris combien de min après le début</label><input id="medDelay" type="number" inputmode="numeric" min="0" placeholder="30"></div>
+      </div>
+      <fieldset id="effBox"><legend>Efficacité</legend><div class="chips" data-k="medEffect"></div></fieldset>
+      <fieldset><legend>Autres remèdes essayés</legend><div class="chips" data-k="remedies" data-multi></div></fieldset>
+    </div>
+
+    <div class="sec">
+      <h3>La journée</h3>
+      <div class="row2">
+        <div><label class="l" for="sleep">Sommeil la nuit d'avant (h)</label><input id="sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7.5"></div>
+        <div><label class="l" for="screens">Écrans aujourd'hui (h)</label><input id="screens" type="number" inputmode="decimal" step="0.5" min="0" max="20" placeholder="6"></div>
+      </div>
+      <fieldset><legend>Qualité du sommeil</legend><div class="chips scale" data-k="sleepQ"></div></fieldset>
+      <div class="row2">
+        <div><span class="l">Eau (L)</span><div class="step" data-n="water" data-s="0.5"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></div></div>
+        <div><span class="l">Électrolytes / ORS</span><div class="step" data-n="ors" data-s="1"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></div></div>
+        <div><span class="l">Cafés, thés, colas</span><div class="step" data-n="caf" data-s="1"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></div></div>
+        <div><span class="l">Verres d'alcool (veille + jour)</span><div class="step" data-n="alc" data-s="1"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></div></div>
+      </div>
+      <div><label class="l" for="food">Ce que j'ai mangé</label><textarea id="food" placeholder="Petit déj, midi, soir, grignotage…"></textarea></div>
+      <fieldset><legend>Repas sautés ou très en retard</legend><div class="chips" data-k="skipped" data-multi></div></fieldset>
+      <fieldset><legend>Sport</legend><div class="chips" data-k="sport"></div></fieldset>
+      <fieldset><legend>Stress</legend><div class="chips scale" data-k="stress"></div></fieldset>
+      <fieldset><legend>Contexte</legend><div class="chips" data-k="ctx" data-multi></div></fieldset>
+      <div><label class="l" for="notes">Notes</label><textarea id="notes" placeholder="Autre chose à signaler ?"></textarea></div>
+    </div>
+
+    <div class="msg" id="fmsg" hidden></div>
+    <button type="button" id="del" class="tbtn" hidden>Supprimer cette entrée</button>
+    <div class="actions"><button type="button" id="cancel">Annuler</button><button type="submit" id="save">Enregistrer</button></div>
+  </form>
+</div></section>
+
+<section class="band" id="histBand"><div class="wrap">
+  <div class="hrow"><h2>Historique</h2><button class="tbtn" id="refresh" type="button">Actualiser</button></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<script>
+{
+const O={
+ pain:[1,2,3,4,5,6,7,8,9,10],
+ moment:["Au réveil","Matin","Après-midi","Soir","Nuit"],
+ duration:["Moins d'1 h","1 à 4 h","4 à 12 h","12 à 24 h","Plus de 24 h","En cours"],
+ loc:["Barre au-dessus des yeux","Front","Tempes","Derrière les yeux","Nuque","Toute la tête"],
+ side:["Les deux côtés","Côté gauche","Côté droit"],
+ kind:["Pression / bandeau","Pulsatile","Lancinante"],
+ signs:["Nausée","Vomissement","Gêne lumière","Gêne bruit","Aura visuelle","Vertiges","Nez bouché","Pire en se penchant","Mâchoire tendue","Raideur nuque","Fièvre"],
+ prodrome:["Rien remarqué","Fatigue","Bâillements","Fringale","Irritabilité","Raideur nuque","Mal à se concentrer"],
+ impact:["Aucun","Activité réduite","Impossible de faire quoi que ce soit"],
+ med:["Aucun","Iprafeine","Paracétamol","Ibuprofène","Autre"],
+ medEffect:["Pas encore","Aucune","Partielle","Totale"],
+ remedies:["Eau / ORS","Sieste","Froid sur le front","Chaud","Massage","Pièce sombre","Café"],
+ sleepQ:[1,2,3,4,5],
+ skipped:["Petit déj","Déjeuner","Dîner"],
+ sport:["Aucun","Léger","Modéré","Intense","Intense en pleine chaleur"],
+ stress:[1,2,3,4,5],
+ ctx:["Clim la nuit","Clim forte la journée","Soleil fort","Grosse chaleur","Avion / long trajet","Couché tard","Grasse matinée"]
+};
+const NUM=["pain","sleepQ","stress"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isNaN(n)?0:n};
+const color=p=>p>=7?"#d93a22":p>=4?"#ef7a3c":p>0?"#e6a93a":"#4a9a6a";
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let cfg=ls.get("cfg",{url:"",token:""});
+let rows=ls.get("rows",[]);
+let queue=ls.get("queue",[]);
+let state={},editing=null;
+
+/* ---------- chips ---------- */
+document.querySelectorAll(".chips").forEach(g=>{
+ const k=g.dataset.k;
+ g.innerHTML=O[k].map(v=>`<button type="button" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+ g.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const v=NUM.includes(k)?+b.dataset.v:b.dataset.v;
+  if(g.hasAttribute("data-multi")){const a=state[k]||[];state[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}
+  else state[k]=state[k]===v?"":v;
+  paint();
+ });
+});
+document.querySelectorAll(".step").forEach(s=>{
+ const [m,,p]=s.children,k=s.dataset.n,st=+s.dataset.s;
+ m.onclick=()=>{state[k]=Math.max(0,+(num(state[k])-st).toFixed(1));paint()};
+ p.onclick=()=>{state[k]=+(num(state[k])+st).toFixed(1);paint()};
+});
+document.querySelectorAll("#typeSeg button").forEach(b=>b.onclick=()=>{state.type=b.dataset.t;paint()});
+
+function paint(){
+ document.querySelectorAll(".chips").forEach(g=>{const k=g.dataset.k,cur=state[k];
+  g.querySelectorAll("button").forEach(b=>{const v=NUM.includes(k)?+b.dataset.v:b.dataset.v;
+   b.setAttribute("aria-pressed",Array.isArray(cur)?cur.includes(v):cur===v)})});
+ document.querySelectorAll(".step").forEach(s=>s.querySelector("output").textContent=num(state[s.dataset.n]));
+ document.querySelectorAll("#typeSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===state.type));
+ const crisis=state.type==="Crise";
+ $("#crisis").hidden=!crisis;
+ $("#whenL").textContent=crisis?"Début":"Date";
+ const tookMed=crisis&&state.med&&state.med!=="Aucun";
+ $("#medMore").hidden=!tookMed;$("#effBox").hidden=!tookMed;
+}
+
+/* ---------- form ---------- */
+const TEXT=["place","medDelay","sleep","screens","food","notes"];
+const split=v=>Array.isArray(v)?v:String(v||"").split(", ").filter(Boolean);
+function openForm(type,row){
+ editing=row||null;
+ state={type};
+ const now=new Date();
+ if(row){
+  state.type=row.type;
+  for(const k in O){ if(row[k]==null||row[k]==="")continue;
+   state[k]=document.querySelector(`.chips[data-k="${k}"]`)?.hasAttribute("data-multi")?split(row[k]):(NUM.includes(k)?num(row[k]):row[k]) }
+  ["water","ors","caf","alc"].forEach(k=>state[k]=num(row[k]));
+  $("#when").value=`${row.date}T${row.time||"12:00"}`;
+  TEXT.forEach(k=>$("#"+k).value=row[k]??"");
+ }else{
+  const h=now.getHours();
+  if(type==="Crise")state.moment=h<10?"Au réveil":h<12?"Matin":h<18?"Après-midi":h<23?"Soir":"Nuit";
+  $("#when").value=`${ymd(now)}T${hm(now)}`;
+  TEXT.forEach(k=>$("#"+k).value="");
+  $("#place").value=ls.get("place","");
+ }
+ $("#del").hidden=!row;$("#fmsg").hidden=true;
+ $("#setBand").hidden=true;$("#formBand").hidden=false;$("#histBand").hidden=true;
+ paint();window.scrollTo(0,$("#formBand").offsetTop);
+}
+function closeForm(){$("#formBand").hidden=true;$("#histBand").hidden=false;editing=null;window.scrollTo(0,0)}
+$("#go").onclick=()=>openForm("Crise");
+$("#ok").onclick=()=>openForm("Journée sans mal");
+$("#cancel").onclick=closeForm;
+const fmsg=t=>{$("#fmsg").textContent=t;$("#fmsg").hidden=false};
+
+$("#f").addEventListener("submit",ev=>{
+ ev.preventDefault();
+ const crisis=state.type==="Crise";
+ if(crisis&&!state.pain){fmsg("Choisis une intensité de 1 à 10.");return}
+ const [date,time]=($("#when").value||`${ymd(new Date())}T${hm(new Date())}`).split("T");
+ const e={id:editing?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:state.type,date,time,pain:crisis?state.pain:0};
+ const keep=crisis?Object.keys(O):["sleepQ","skipped","sport","stress","ctx"];
+ keep.forEach(k=>{if(k!=="pain")e[k]=Array.isArray(state[k])?state[k].join(", "):(state[k]??"")});
+ if(!crisis||!state.med||state.med==="Aucun"){e.medEffect="";}
+ ["water","ors","caf","alc"].forEach(k=>e[k]=num(state[k]));
+ TEXT.forEach(k=>e[k]=$("#"+k).value.trim());
+ if(!crisis||!state.med||state.med==="Aucun")e.medDelay="";
+ ls.set("place",e.place);
+ rows=rows.filter(r=>r.id!==e.id);rows.push(e);ls.set("rows",rows);
+ queue=queue.filter(q=>!(q.entry&&q.entry.id===e.id));queue.push({action:"save",entry:e});ls.set("queue",queue);
+ closeForm();render();flush();
+});
+let arm=false;
+$("#del").onclick=()=>{
+ if(!arm){arm=true;$("#del").textContent="Appuie encore pour confirmer";setTimeout(()=>{arm=false;$("#del").textContent="Supprimer cette entrée"},3000);return}
+ const id=editing.id;
+ rows=rows.filter(r=>r.id!==id);ls.set("rows",rows);
+ queue=queue.filter(q=>!(q.entry&&q.entry.id===id));queue.push({action:"delete",entry:{id}});ls.set("queue",queue);
+ closeForm();render();flush();
+};
+
+/* ---------- sync ---------- */
+const status=t=>$("#status").textContent=t;
+let flushing=false;
+async function flush(){
+ if(flushing)return;
+ if(!cfg.url||!cfg.token){status(queue.length?`${queue.length} entrée(s) en attente : ouvre Réglages pour connecter ton Google Sheet.`:"");return}
+ flushing=true;
+ try{
+  while(queue.length){
+   status(`Envoi au Google Sheet… (${queue.length})`);
+   const q=queue[0];
+   const r=await fetch(cfg.url,{method:"POST",body:JSON.stringify({token:cfg.token,action:q.action,entry:q.entry})});
+   const j=await r.json();
+   if(!j.ok)throw new Error(j.error||"refusé");
+   queue.shift();ls.set("queue",queue);
+  }
+  status("Tout est enregistré dans ton Google Sheet.");
+ }catch(err){status(`Pas de connexion au Sheet (${err.message||"réseau"}). ${queue.length} entrée(s) gardée(s), renvoi automatique plus tard.`)}
+ flushing=false;
+ render();
+}
+async function pull(){
+ if(!cfg.url||!cfg.token)return;
+ try{
+  const r=await fetch(cfg.url+(cfg.url.includes("?")?"&":"?")+"token="+encodeURIComponent(cfg.token));
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error);
+  const pending=new Set(queue.map(q=>q.entry.id));
+  const deleted=new Set(queue.filter(q=>q.action==="delete").map(q=>q.entry.id));
+  rows=[...j.rows.filter(x=>!pending.has(x.id)&&!deleted.has(x.id)),...rows.filter(x=>pending.has(x.id)&&!deleted.has(x.id))];
+  ls.set("rows",rows);render();
+  if(!queue.length)status("À jour avec ton Google Sheet.");
+ }catch(err){status("Impossible de lire le Sheet pour l'instant. Affichage des données gardées sur le téléphone.")}
+}
+$("#refresh").onclick=async()=>{await flush();await pull()};
+window.addEventListener("online",()=>{flush().then(pull)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)flush().then(pull)});
+
+/* ---------- settings ---------- */
+function openSet(){$("#url").value=cfg.url;$("#token").value=cfg.token;$("#setMsg").hidden=true;$("#setBand").hidden=false;$("#formBand").hidden=true;$("#histBand").hidden=true}
+$("#openSet").onclick=openSet;
+$("#setCancel").onclick=()=>{$("#setBand").hidden=true;$("#histBand").hidden=false};
+$("#setForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ cfg={url:$("#url").value.trim(),token:$("#token").value.trim()};ls.set("cfg",cfg);
+ const m=$("#setMsg");m.hidden=false;m.textContent="Test en cours…";
+ try{
+  const r=await fetch(cfg.url+"?token="+encodeURIComponent(cfg.token));const j=await r.json();
+  if(!j.ok)throw new Error(j.error);
+  m.textContent=`Connecté. ${j.rows.length} entrée(s) trouvée(s) dans le Sheet.`;
+  await flush();await pull();
+ }catch(err){m.textContent="Échec : "+(err.message||"vérifie l'adresse, le code et que le déploiement est accessible à « Tout le monde »")}
+});
+
+/* ---------- render ---------- */
+function render(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const lim=new Date(today);lim.setDate(lim.getDate()-29);const limS=ymd(lim);
+ const cr=rows.filter(r=>r.type==="Crise");
+ const last=cr.filter(r=>r.date>=limS);
+ const dset=new Set(last.map(r=>r.date));
+ const mset=new Set(last.filter(r=>r.med&&r.med!=="Aucun").map(r=>r.date));
+ $("#s1").textContent=dset.size;$("#s2").textContent=mset.size;
+ $("#s3").textContent=last.filter(r=>r.moment==="Au réveil").length;
+ $("#medStat").classList.toggle("warn",mset.size>=10);
+ $("#sub").textContent=mset.size>=10?"Attention : médicament pris 10 jours ou plus sur 30 jours. Ça peut entretenir les maux de tête, parles-en au médecin.":"Note chaque crise, et aussi les journées sans mal : c'est le contraste qui révèle les déclencheurs.";
+ const max={};cr.forEach(r=>max[r.date]=Math.max(max[r.date]||0,num(r.pain)));
+ let h="";for(let i=13;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const p=max[ymd(d)]||0;
+  h+=`<div class="day${p?" on":""}" style="height:${p?Math.max(12,p*10):6}%" title="${d.getDate()}/${d.getMonth()+1} : ${p||"aucune"}"></div>`}
+ $("#days").innerHTML=h;
+ const sorted=[...rows].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,60);
+ const pending=new Set(queue.map(q=>q.entry.id));
+ if(!sorted.length){$("#list").innerHTML=`<div class="empty"><b>Rien de noté pour l'instant</b>${cfg.url?"Appuie sur « J'ai mal » à la prochaine crise.":"Commence par Réglages pour connecter ton Google Sheet."}</div>`;return}
+ $("#list").innerHTML=sorted.map(r=>{
+  const d=new Date(r.date+"T12:00");
+  const when=d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})+(r.type==="Crise"&&r.time?" à "+r.time.replace(":","h"):"");
+  const crisis=r.type==="Crise";
+  const bits=crisis?[r.moment,r.loc,r.med&&r.med!=="Aucun"?"pris : "+r.med:null,r.duration]:["Journée sans mal"];
+  if(num(r.water))bits.push(num(r.water)+" L d'eau");
+  if(num(r.caf))bits.push(num(r.caf)+" caféine");
+  if(pending.has(r.id))bits.push("en attente d'envoi");
+  const p=num(r.pain);
+  return `<button type="button" class="item" data-id="${esc(r.id)}"><span class="n" style="background:${color(p)}">${crisis?esc(p):"0"}</span><span><span class="t">${esc(when)}</span><span class="d">${esc(bits.filter(Boolean).join(" · "))}</span></span></button>`}).join("");
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".item");if(b){const r=rows.find(x=>x.id===b.dataset.id);if(r)openForm(r.type,r)}});
+
+render();
+if(!cfg.url)openSet();else{flush().then(pull)}
+}
+</script>
+</body>
+</html>
